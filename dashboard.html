@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ESP32 DHT11 Dashboard</title>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 50px; }
+    h1 { color: #333; }
+    .value { font-size: 2em; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <h1>ESP32 DHT11 Real-Time Dashboard</h1>
+  <div>Temperature: <span id="temp">--</span> °C</div>
+  <div>Humidity: <span id="hum">--</span> %</div>
+
+  <script>
+    // Firebase configuration
+    const firebaseConfig = {
+      databaseURL: "https://monitoring-temp-and-hum-281ec-default-rtdb.firebaseio.com"
+    };
+
+    // Initialize Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Reference to sensor data
+    const sensorRef = db.ref("sensor");
+
+    // Listen for changes in real time
+    sensorRef.on("value", (snapshot) => {
+      const data = snapshot.val();
+      if(data) {
+        document.getElementById("temp").innerText = data.temperature;
+        document.getElementById("hum").innerText = data.humidity;
+      }
+    });
+  </script>
+</body>
+</html>
